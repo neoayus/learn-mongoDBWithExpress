@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>new form</title>
+  </head>
+  <body>
+    <h3>Edit your Chat... with id : <%= chat.id %></h3>
+
+    <form method="PUT" action="/chats/<%= chat.id %>/edit">
+      <!-- from  -->
+      <label for="from">
+        <input
+          type="text"
+          placeholder="who are you?"
+          name="from"
+          value="<%= chat.from %>"
+        />
+      </label>
+
+      <br />
+      <br />
+
+      <!-- to  -->
+      <label for="to">
+        <input
+          type="text"
+          placeholder="who you sendig this to? : "
+          name="to"
+          value="<%= chat.to %>"
+        />
+      </label>
+
+      <br />
+      <br />
+      <hr />
+      <br />
+
+      <!-- message -->
+      <label for="message">
+        Write your message :
+        <input type="text" name="message" value="<%= chat.message %>" />
+      </label>
+
+      <br />
+      <br />
+
+      <button>Submit</button>
+    </form>
+  </body>
+</html>

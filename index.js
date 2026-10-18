@@ -68,3 +68,10 @@ app.post("/chats", (req, res) => {
 app.listen(8080, () => {
   console.log("server is listening on port 8080");
 });
+
+// Edit and Update route
+app.get("/chats/:id/edit", async (req, res) => {
+  let { id } = req.params;
+  let chat = await Chat.findById(id);
+  res.render("edit.ejs", { chat });
+});
