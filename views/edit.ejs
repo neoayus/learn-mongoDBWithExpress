@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>new form</title>
+    <title>edit form</title>
   </head>
   <body>
     <h3>Edit your Chat... with id : <%= chat.id %></h3>
 
-    <form method="PUT" action="/chats/<%= chat.id %>/edit">
+    <form method="POST" action="/chats/<%= chat.id %>?_method=PUT">
       <!-- from  -->
       <label for="from">
         <input
