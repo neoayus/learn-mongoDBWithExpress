@@ -2,22 +2,22 @@ const mongoose = require("mongoose");
 
 const chatSchema = new mongoose.Schema({
   from: {
-    type: String, 
-    required: true, 
+    type: String,
+    required: true,
   },
   to: {
-    type: String, 
+    type: String,
   },
   message: {
-    type: String, 
-    maxLength: 50, 
+    type: String,
+    maxLength: 50,
   },
   created_at: {
-    type: Date, 
-    required: true, 
-  }
-})
+    type: Date,
+    required: true,
+  },
+});
 
 const Chat = mongoose.model("Chat", chatSchema);
 
-module.exports = Chat; 
+module.exports = Chat;
