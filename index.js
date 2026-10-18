@@ -34,5 +34,10 @@ app.listen(8080, () => {
 app.get("/chats", async (req, res) => {
   let chats = await Chat.find();
   console.log(chats);
-  res.render("index.ejs", {chats});
+  res.render("index.ejs", { chats });
+});
+
+// new route :
+app.get("/chats/new", async (req, res) => {
+  res.render("new.ejs");
 });
