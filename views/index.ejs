@@ -15,6 +15,7 @@
   <% for (let chat of chats ){ %>
   <div class="chat">
     <p> <%= chat.from %> -> <%= chat.to%> : <%= chat.message%> </p>
+    <p> <i> <%= chat.created_at.toString().split(" ")[4] %> </i> | <i> <%= chat.created_at.toString().split(" ").slice(1, 4).join(" ") %> </i> </p>
     <hr>
   </div>
   <% } %>
