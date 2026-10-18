@@ -8,18 +8,18 @@
   <body>
     <h3>Write new Chat...</h3>
 
-    <form action="">
+    <form method="POST" action="/chats">
       <!-- from  -->
-      <label for="">
-        <input type="text" placeholder="who are you? " />
+      <label for="from">
+        <input type="text" placeholder="who are you?" name="from" />
       </label>
 
       <br />
       <br />
 
       <!-- to  -->
-      <label for="">
-        <input type="text" placeholder="who you sendig this to? : " />
+      <label for="to">
+        <input type="text" placeholder="who you sendig this to? : " name="to" />
       </label>
 
       <br />
@@ -28,9 +28,9 @@
       <br />
 
       <!-- message -->
-      <label for="">
+      <label for="message">
         Write your message :
-        <input type="text" />
+        <input type="text" name="message" />
       </label>
 
       <br />
