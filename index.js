@@ -1,7 +1,18 @@
 const express = require("express");
 const app = express();
-// const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 const path = require("path");
+
+// set connection
+main()
+  .then(() => {
+    console.log("connection successfull");
+  })
+  .catch((err) => console.log(err));
+
+async function main() {
+  await mongoose.connect("mongodb://127.0.0.1:27017/wsp");
+}
 
 // require dbs
 const Chat = require("./models/chat");
@@ -16,4 +27,12 @@ app.get("/", (req, res) => {
 
 app.listen(8080, () => {
   console.log("server is listening on port 8080");
+});
+
+// ROUTES
+// index:
+app.get("/chats", async (req, res) => {
+  let chats = await Chat.find();
+  console.log(chats);
+  res.render("index.ejs", {chats});
 });
